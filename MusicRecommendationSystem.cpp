@@ -8,9 +8,10 @@ MusicRecommendationSystem::MusicRecommendationSystem() {
 
 void MusicRecommendationSystem::addSong(const Song& song) {
     // TODO: Add the song to the library
-
-    // TODO: Add a row/column to the adjacency matrix for the new song    
-    
+    songLibrary.push_back(song);
+    // TODO: Add a row/column to the adjacency matrix for the new song  
+    vector<int> newRow;
+    graph.push_back(newRow);
     // Update the existing rows (edges to the new song)
     for (auto& row : graph) {
         row.push_back(0);  // Add a new column (for the new song)
@@ -24,6 +25,7 @@ void MusicRecommendationSystem::addRecommendation(int fromSongIndex, int toSongI
             throw out_of_range("Vertex index out of bounds.");
         }
         // TODO: Add the edge to the graph (directed)
+        graph[fromSongIndex][toSongIndex] = 1;
     } catch (const out_of_range& e) {
         cout << "Error: " << e.what() << endl;
     }
