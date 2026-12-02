@@ -10,7 +10,7 @@ void MusicRecommendationSystem::addSong(const Song& song) {
     // TODO: Add the song to the library
     songLibrary.push_back(song);
     // TODO: Add a row/column to the adjacency matrix for the new song  
-    vector<int> newRow;
+    vector<int> newRow(graph.size() + 1, 0);
     graph.push_back(newRow);
     // Update the existing rows (edges to the new song)
     for (auto& row : graph) {
