@@ -38,3 +38,11 @@ g++ main.cpp MusicRecommendationSystem.cpp Song.cpp Artist.cpp -o musicRecommend
 
 
 # Reflection Questions (see week 14 slides - type your answers below)
+1. BFS. It searches through each song that is connected to the starting song before moving deeper in the graph.
+2. It would not be. Each song stores a value for every other song in the program to show if they're connected. Each extra song would add more and more connections to already existing songs even if they aren't connected.  
+3. BFS would be preferred when looking for reccomendations that are more directly related to the starting object while DFS would be preferred looking for reccomendations that are still related, just distantly. For example, using a BFS search when the selected show is Pirates of the Caribbean might show other pirate shows, while a DFS search might show other shows that have Johnny Depp in them that don't have anything to do with pirates. The connection to Pirate movies is a much more broad connection than to Johnny Depp.
+4. Currently, the program always puts every connected song into a playlist. In a real program, it's likely that it would add a random selection of connected songs. To make this more personalized, the Song class could have a value stored that is updated based on certain factors. A higher value means it is more liked by the user and is more likely to appear in generated playlists.
+5. 
+- Spotify: Spotify uses Annoy trees to efficiently recommend songs without having to compare it them to every other song https://pyimagesearch.com/2023/10/30/spotify-music-recommendation-systems/
+- Youtube: Youtube seems to use a deep nueral network for most of their reccomendation system. https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/45530.pdf
+- Netflix uses Arrays, Graphs, Heaps, and Priority queues for their reccomendation system. https://www.skillstone.in/how-netflix-uses-data-structures-and-algorithms-to-power-its-recommendation-system/
